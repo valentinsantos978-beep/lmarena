@@ -33,10 +33,15 @@ class R6WalkScriptChecks(unittest.TestCase):
             with self.subTest(priority=priority):
                 self.assertIn(f"Enum.AnimationPriority.{priority}", SOURCE)
 
+    def test_supports_character_scripts_and_persistent_player_scripts(self):
+        self.assertIn("script.Parent:IsA(\"Model\")", SOURCE)
+        self.assertIn("player.CharacterAdded:Connect(startCharacter)", SOURCE)
+        self.assertIn("character:WaitForChild(\"Humanoid\", 10)", SOURCE)
+
     def test_render_binding_is_cleaned_up(self):
         self.assertIn("RunService:BindToRenderStep", SOURCE)
         self.assertIn("RunService:UnbindFromRenderStep", SOURCE)
-        self.assertIn("script.Destroying:Connect(cleanup)", SOURCE)
+        self.assertIn("script.Destroying:Connect(stop)", SOURCE)
         self.assertIn("humanoid.Died:Connect(cleanup)", SOURCE)
 
     def test_has_no_external_asset_dependency(self):

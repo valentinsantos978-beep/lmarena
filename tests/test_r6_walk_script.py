@@ -33,6 +33,9 @@ class R6WalkScriptChecks(unittest.TestCase):
             with self.subTest(priority=priority):
                 self.assertIn(f"Enum.AnimationPriority.{priority}", SOURCE)
 
+    def test_emits_custom_animation_version_marker(self):
+        self.assertIn("custom procedural R6 animation v2 loaded", SOURCE)
+
     def test_supports_character_scripts_and_persistent_player_scripts(self):
         self.assertIn("script.Parent:IsA(\"Model\")", SOURCE)
         self.assertIn("player.CharacterAdded:Connect(startCharacter)", SOURCE)

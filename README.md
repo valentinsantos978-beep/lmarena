@@ -8,7 +8,7 @@ A dependency-free Roblox `LocalScript` that adds a smooth procedural idle/walk c
 2. Copy `roblox/StarterCharacterScripts/R6RealisticWalk.client.lua` into it.
 3. Set the test avatar to **R6** and press Play.
 
-The script detects which of those two locations it is in. Under `StarterPlayerScripts`, it waits for the character and reconnects after respawn, so it will not look for a `Humanoid` inside `PlayerScripts`.
+The script detects which of those two locations it is in. Under `StarterPlayerScripts`, it waits for the character and reconnects after respawn, so it will not look for a `Humanoid` inside `PlayerScripts`. On startup, the Output window should show `[R6RealisticWalk] custom procedural R6 animation v2 loaded ...`; if it does not, Studio is still running a different/older LocalScript.
 
 The script animates the R6 `RootJoint`, `Neck`, shoulders, and hips locally. It replaces the default R6 idle/walk pose while active, flips the leg swing when walking backward, and leaves jump/fall/climb/swim/sit and Action-priority animations to Roblox. No uploaded animation asset or animation ID is needed.
 

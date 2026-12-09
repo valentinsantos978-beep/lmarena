@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
+print("[R6RealisticWalk] custom procedural R6 animation v2 loaded from " .. script:GetFullName())
 local BIND_NAME = "R6RealisticWalk_" .. player.UserId
 local activeCharacter = nil
 local activeCleanup = nil
